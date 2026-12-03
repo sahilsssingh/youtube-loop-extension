@@ -92,3 +92,21 @@ function onNavigation(){
 }
 
 document.addEventListener("yt-navigate-finish", onNavigation);
+
+const style = document.createElement("style");
+style.textContent = `
+.ytLoop-panel {
+transition : opacity 0.2s;
+}
+
+#movie_player.ytp-autohide .ytLoop-panel {
+opacity : 0;
+pointer-events : none;
+}
+
+#movie_player.ytp-autohide .ytLoop-panel:has(input:focus) {
+opacity : 1;
+pointer-events : auto;
+}
+`;
+document.head.append(style);
