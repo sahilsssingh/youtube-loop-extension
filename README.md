@@ -7,18 +7,18 @@ A Chrome extension that loops a chosen part of a YouTube video.
 replaying a hard part of a lesson.
 
 ## Features (v1)
-- **Set Start / Set End:** saves the video's current time as the start or
-  end of the loop (clicking again replaces it).
-- **Play count box:** how many times the part should play (the first play
-  counts).
-- **Start Playing:** jumps to the start and plays the part that many
-  times, then the video keeps playing.
-- **Stop Playing:** cancels a running loop; the video keeps playing.
-- **Input checks:** the start and end must be set, the end must come
-  after the start, and the count must be a whole number of at least 1. An
-  invalid click does not stop a loop that is already running.
-- Controls appear inside the video player, at the bottom left, and keep
-  working as you move between videos.
+- **A / B:** saves the video's current time as the start (A) or end (B)
+  of the loop (clicking again replaces it).
+- **Loops box:** leave it empty to loop until you press Stop, or type a
+  whole number of plays (the first play counts).
+- **Loop:** jumps to A and repeats the part from A to B.
+- **Stop:** cancels a running loop; the video keeps playing.
+- **Input checks:** A and B must be set, B must come after A, and a typed
+  count must be a whole number of at least 1. An invalid click does not
+  stop a loop that is already running.
+- The panel sits inside the video player at the bottom left, fades in
+  and out together with YouTube's own controls, and keeps working as you
+  move between videos.
 
 ## Roadmap
 - Saved loops: named loops per video
@@ -40,4 +40,4 @@ controls injected into the YouTube player.
   end point, the video jumps back to the start of the loop. Press Stop to
   leave the loop.
 - Changing to another video stops any running loop and clears the saved
-  start and end times. The number of plays in the box is kept.
+  start and end times. The number in the loops box is kept.
