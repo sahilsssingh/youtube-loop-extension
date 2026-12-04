@@ -100,6 +100,32 @@
   renames it, the panel just stays visible, which is a harmless failure.
   Less JavaScript practice than the events option.
 
+## Decision 11: Keep only my panel visible while typing
+- **Options considered:** Keep just my panel visible while the loops
+  box has focus, or also force YouTube's controls to stay visible.
+- **Why I chose this:** While typing I only need my own panel, and one
+  CSS rule does it. Forcing YouTube's controls on would mean interfering
+  with YouTube's internals.
+- **Trade-offs:** The panel appears alone for a few seconds while typing,
+  so it needs to look good on its own.
+
+## Decision 12: An empty loops box means loop forever
+- **Options considered:** Default to a fixed number like 3, or default to
+  looping until the user stops it.
+- **Why I chose this:** My original problem was replaying one part again
+  and again, so looping until Stop fits the main use. The loop code
+  already handles it, because Infinity minus 1 is still Infinity.
+- **Trade-offs:** An empty box needs converting to Infinity in the click
+  handler, and validation has to allow it.
+
+## Decision 13: Short labels (A, B, Loop, Stop) with tooltips
+- **Options considered:** Set Start / Set End / Start Playing / Stop
+  Playing, From / To, or symbols.
+- **Why I chose this:** "A-B repeat" is a familiar name for this feature,
+  the labels are short, and a tooltip on each button explains it.
+- **Trade-offs:** A and B are less obvious than words until the user
+  hovers, so the tooltips matter.
+
 ## Open questions
 - Should the number mean total plays or extra repeats? Currently total
   plays. I'll ask friends and decide after seeing what's less confusing.
@@ -107,3 +133,5 @@
   another video, or reset to the default of 3? Currently it keeps the
   last value (the panel isn't rebuilt on navigation). I'll decide after
   watching how test users behave.
+- How the plus and minus buttons should behave at the edges (empty and 1).
+  Not decided yet
