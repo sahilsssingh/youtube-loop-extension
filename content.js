@@ -19,31 +19,35 @@ function createPanel(){
   const buttonContainer = document.createElement("div");
   buttonContainer.className = "ytLoop-panel";
   buttonContainer.style.display = "flex";
-  buttonContainer.style.gap = "10px";
+  buttonContainer.style.gap = "1px";
   buttonContainer.style.position = "absolute";
-  buttonContainer.style.left = "12px";
+  buttonContainer.style.left = "15px";
   buttonContainer.style.bottom = "80px";
   buttonContainer.style.zIndex = "9999";
   moviePlayer.append(buttonContainer);
 
-  makeButton("Set Start", () => {startTime = vid.currentTime}, buttonContainer)
-  makeButton("Set End", () => {endTime = vid.currentTime}, buttonContainer)
+  makeButton("A", () => {startTime = vid.currentTime}, buttonContainer, "Set Starting Time")
+  makeButton("B", () => {endTime = vid.currentTime}, buttonContainer, "Set Ending Time")
 
   const loopsInput = document.createElement("input");
   loopsInput.type = "number";
   loopsInput.min = "1";
-  loopsInput.value = "3";
+  loopsInput.placeholder = "∞";
+  loopsInput.title = "Enter Number of Loops";
   buttonContainer.append(loopsInput);
 
   loopsInput.addEventListener("keydown", (event) => {event.stopPropagation()});
 
-  makeButton("Start Playing", () => {startLoop(startTime, endTime, Number(loopsInput.value))}, buttonContainer)
-  makeButton("Stop Playing", () => {stopLoop()}, buttonContainer)
+  makeButton("Loop", () => {const count = loopsInput.value === "" ? Infinity :  Number(loopsInput.value);
+    startLoop(startTime, endTime, count);
+    }, buttonContainer, "Start Looping")
+  makeButton("Stop", () => {stopLoop()}, buttonContainer, "Stop Looping")
 }
 
-function makeButton(label, onClick, buttonContainer){
+function makeButton(label, onClick, buttonContainer, toolTip){
   const btn = document.createElement("button");
   btn.textContent = label;
+  btn.title = toolTip;
   btn.addEventListener("click", onClick);
   buttonContainer.append(btn);
 }
@@ -51,17 +55,17 @@ function makeButton(label, onClick, buttonContainer){
 function startLoop(A, B, N) {
   
   if (A === null || B === null){
-    alert("Put start and end time before playing")
+    alert("Put start and end time before playing");
     return
   }
 
   if (A >= B){
-    alert("End time must be after start time")
+    alert("End time must be after start time");
     return
   }
 
-  if (!Number.isInteger(N) || N < 1){
-    alert("Enter a valid number of loops")
+  if (N !== Infinity && (!Number.isInteger(N) || N < 1)){
+    alert("Enter a valid number of loops");
     return
   }
 
@@ -97,6 +101,37 @@ const style = document.createElement("style");
 style.textContent = `
 .ytLoop-panel {
 transition : opacity 0.2s;
+background-color : rgba(0, 0, 0, 0.3);
+border-radius : 999px;
+padding : 5px 5px;
+}
+
+.ytLoop-panel button {
+background-color: transparent;
+color: #ffffff;
+border-radius : 999px;
+border: none;
+padding: 6px 12px;
+font-family: "Roboto", Arial, sans-serif;
+font-size: 13px;
+font-weight: 500;
+}
+
+.ytLoop-panel button:hover {
+cursor : pointer;
+background-color: rgba(255, 255, 255, 0.15);
+
+}
+
+.ytLoop-panel input {
+  width: 40px;
+  background-color: rgba(255, 255, 255, 0.15);
+  color: #ffffff;
+  border: none;
+  border-radius: 18px;
+  padding: 6px 10px;
+  font-size: 13px;
+  margin-inline: 3px;
 }
 
 #movie_player.ytp-autohide .ytLoop-panel {
