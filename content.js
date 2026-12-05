@@ -76,14 +76,14 @@ function startLoop(A, B, N) {
     if (moviePlayer.classList.contains("ad-showing")){
       return
     }
-      if (vid.currentTime >= B) {
-        N--;
-        if (N > 0) {
-          vid.currentTime = A;
-        } else {
-          stopLoop();
-        }
+    if (vid.currentTime >= B) {
+      N--;
+      if (N > 0) {
+        vid.currentTime = A;
+      } else {
+        stopLoop();
       }
+    }
   }, 50);
 }
 

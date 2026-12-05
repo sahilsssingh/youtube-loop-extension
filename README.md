@@ -41,3 +41,5 @@ controls injected into the YouTube player.
   leave the loop.
 - Changing to another video stops any running loop and clears the saved
   start and end times. The number in the loops box is kept.
+- The controls don't appear on YouTube Shorts. The extension is built for
+  regular videos only.
