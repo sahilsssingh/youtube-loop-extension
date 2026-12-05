@@ -142,7 +142,7 @@ opacity : 0;
 pointer-events : none;
 }
 
-#movie_player.ad-showing .ytLoop-panel {
+#movie_player.ad-showing .ytLoop-panel, #movie_player.ytp-player-minimized .ytLoop-panel {
 opacity : 0;
 pointer-events : none;
 }
