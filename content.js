@@ -73,14 +73,17 @@ function startLoop(A, B, N) {
   vid.currentTime = A;
 
   timerId = setInterval(() => {
-    if (vid.currentTime >= B) {
-      N--;
-      if (N > 0) {
-        vid.currentTime = A;
-      } else {
-        stopLoop();
-      }
+    if (moviePlayer.classList.contains("ad-showing")){
+      return
     }
+      if (vid.currentTime >= B) {
+        N--;
+        if (N > 0) {
+          vid.currentTime = A;
+        } else {
+          stopLoop();
+        }
+      }
   }, 50);
 }
 
@@ -135,6 +138,11 @@ background-color: rgba(255, 255, 255, 0.15);
 }
 
 #movie_player.ytp-autohide .ytLoop-panel {
+opacity : 0;
+pointer-events : none;
+}
+
+#movie_player.ad-showing .ytLoop-panel {
 opacity : 0;
 pointer-events : none;
 }
