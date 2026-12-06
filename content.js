@@ -6,6 +6,8 @@ let timerId = null;
 let startTime = null;
 let endTime = null;
 
+let currentCheck = null;
+
 function createPanel(){
   vid = document.querySelector("video");
   moviePlayer = document.querySelector("#movie_player");
@@ -74,7 +76,7 @@ function startLoop(A, B, N) {
   stopLoop();
   vid.currentTime = A;
 
-  timerId = setInterval(() => {
+  currentCheck = () => {
     if (moviePlayer.classList.contains("ad-showing")){
       return
     }
@@ -97,11 +99,12 @@ function startLoop(A, B, N) {
         stopLoop();
       }
     }
-  }, 50);
+  }
+  vid.addEventListener("timeupdate", currentCheck);
 }
 
 function stopLoop() {
-  clearInterval(timerId);
+  vid?.removeEventListener("timeupdate", currentCheck);
 }
 
 function onNavigation(){
