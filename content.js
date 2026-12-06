@@ -1,3 +1,5 @@
+const overshoots = []; 
+
 let vid = null;
 let moviePlayer = null;
 let timerId = null;
@@ -79,6 +81,17 @@ function startLoop(A, B, N) {
     if (vid.currentTime >= B) {
       N--;
       if (N > 0) {
+        overshoots.push(vid.currentTime - B);
+        if (overshoots.length === 50){
+          let total = 0;
+          for (const num of overshoots){
+            total += num;
+          }
+          const average = total / overshoots.length;
+          const max = Math.max(...overshoots);
+          console.log(`average ms: ${average * 1000}, max ms: ${max * 1000}`);
+        }
+
         vid.currentTime = A;
       } else {
         stopLoop();
