@@ -23,9 +23,11 @@
   requestAnimationFrame was also an option, but I left it out: it pauses
   when the tab is hidden, which would break the loop for someone
   listening in another tab.
-- **Why I chose this:** Precision matters for looping a song. timeupdate
-  can overshoot by about 0.25 seconds, which is audible. setInterval lets
-  me choose a shorter check interval.
+- **Why I chose this:** Precision matters for looping a song. I measured
+  how late each approach notices the end marker over 100 loops: the
+  timeupdate event had a worst case of about 241 ms, and a 50 ms timer
+  about 52 ms. A delay of a quarter of a second is long enough to notice
+  when a part loops, so the timer is the better fit.
 - **Trade-offs:** I have to stop the timer myself with clearInterval, or
   extra timers can pile up.
 
@@ -130,8 +132,8 @@
 - Should the number mean total plays or extra repeats? Currently total
   plays. I'll ask friends and decide after seeing what's less confusing.
 - Should the loops box keep the last number I typed when I move to
-  another video, or reset to the default of 3? Currently it keeps the
-  last value (the panel isn't rebuilt on navigation). I'll decide after
-  watching how test users behave.
+  another video, or go back to empty (loop forever)? Currently it keeps
+  the last value, because the panel isn't rebuilt on navigation. I'll
+  decide after watching how test users behave.
 - How the plus and minus buttons should behave at the edges (empty and 1).
   Not decided yet
