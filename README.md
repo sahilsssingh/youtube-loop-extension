@@ -1,4 +1,4 @@
-# YouTube Loop Extension
+# Reloop: A-B Loop for YouTube
 
 A Chrome extension that loops a chosen part of a YouTube video.
 
@@ -24,6 +24,8 @@ replaying a hard part of a lesson.
 - Saved loops: named loops per video
 - Keyboard shortcuts
 - Typing times by hand
+- multiple loop segments
+- Plus and minus buttons for the loop count.
 
 ## How it works
 A content script runs on YouTube pages, adds the controls to the player,
@@ -34,6 +36,21 @@ navigating between videos.
 **Tech:** plain JavaScript, Chrome extension (Manifest V3), on-page
 controls injected into the YouTube player.
 
+## Why a timer instead of the timeupdate event?
+To jump back at the end marker, the extension has to notice when the
+video passes it. I measured how late the check fires after the end
+marker, over 100 loops for each approach (two runs of 50, same video and
+same A and B):
+
+| Approach | Typical delay | Worst case |
+|---|---|---|
+| `timeupdate` event | about 220 ms | about 241 ms |
+| 50 ms timer (`setInterval`) | about 11-25 ms | about 52 ms |
+
+`timeupdate` fires about 4 times a second, so the delay can be as long as
+that gap. A 50 ms timer bounds the delay at roughly 50 ms. The test code
+is on the `overshoot-setinterval` and `overshoot-timeupdate` branches.
+
 ## Known behavior
 - Clicking a timestamp in a video's comments or description while a loop
   is running seeks within the same video. If the timestamp is after the
@@ -43,3 +60,4 @@ controls injected into the YouTube player.
   start and end times. The number in the loops box is kept.
 - The controls don't appear on YouTube Shorts. The extension is built for
   regular videos only.
+- The controls are hidden in YouTube's miniplayer and during ads.
