@@ -21,11 +21,20 @@ replaying a hard part of a lesson.
   move between videos.
 
 ## Roadmap
-- Saved loops: named loops per video
-- Keyboard shortcuts
-- Typing times by hand
-- multiple loop segments
-- Plus and minus buttons for the loop count.
+1. **Show the loop's times.** Display the A and B times and the loop
+   length in seconds (for example "0:16 to 0:19, 3 s"), so you can see
+   that a click worked.
+2. **Keyboard shortcuts.** Set A, set B, start and stop from the
+   keyboard, with default keys first and custom keys later.
+3. **Saved segments.** Several named segments per video, remembered
+   between visits. Unnamed ones get default names (Segment 1, Segment 2).
+4. **Playback speed.** Slow a loop down to practise a hard part.
+5. **Typing times by hand.** Enter A and B exactly, such as 1:23.
+6. **Plus and minus buttons for the loop count.** An empty box means
+   loop forever, and the first plus press goes to 1.
+7. **Icon buttons with hover tooltips,** styled like YouTube's own.
+8. **Collapsible panel (undecided).** One small button that slides the
+   panel open, which may not be worth the extra click.
 
 ## How it works
 A content script runs on YouTube pages, adds the controls to the player,
